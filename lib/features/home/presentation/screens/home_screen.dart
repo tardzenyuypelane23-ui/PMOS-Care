@@ -42,6 +42,14 @@ class HomeScreen extends ConsumerWidget {
             : 'Good Evening';
 
     final appointmentState = ref.watch(appointmentStateNotifierProvider);
+    
+    if (appointmentState.isLoading && appointmentState.appointments.isEmpty) {
+      return const Scaffold(
+        backgroundColor: _kBg,
+        body: Center(child: CircularProgressIndicator(color: _kPrimary)),
+      );
+    }
+
     final upcoming = appointmentState.appointments
         .where((a) => a.dateTime.isAfter(DateTime.now()))
         .toList();

@@ -143,21 +143,40 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 2), () {
+    _navigateToNext();
+  }
+
+  Future<void> _navigateToNext() async {
+    // Wait a minimum time for the splash animation
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (!mounted) return;
+
+    final authState = ref.read(authStateNotifierProvider);
+
+    // If still in initial or loading state, give it a tiny bit more time 
+    // but don't loop infinitely. Default to login if stuck.
+    if (authState is AuthInitial || authState is AuthLoading) {
+      await Future.delayed(const Duration(milliseconds: 1000));
       if (!mounted) return;
-      final authState = ref.read(authStateNotifierProvider);
-      if (authState is AuthAuthenticated) {
-        if (authState.user.biometricLockEnabled) {
-          context.go('/lock');
-        } else if (authState.user.isOnboardingCompleted) {
-          context.go('/home');
-        } else {
-          context.go('/welcome-success');
-        }
-      } else {
+      final retryState = ref.read(authStateNotifierProvider);
+      if (retryState is AuthInitial || retryState is AuthLoading) {
         context.go('/login');
+        return;
       }
-    });
+    }
+
+    if (authState is AuthAuthenticated) {
+      if (authState.user.biometricLockEnabled) {
+        context.go('/lock');
+      } else if (authState.user.isOnboardingCompleted) {
+        context.go('/home');
+      } else {
+        context.go('/welcome-success');
+      }
+    } else {
+      context.go('/login');
+    }
   }
 
   @override

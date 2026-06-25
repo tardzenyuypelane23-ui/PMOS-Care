@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "925212611822",
+    "project_id": "pmos-care-dev",
+    "storage_bucket": "pmos-care-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:925212611822:android:45bfa43c771e5d5c7ccfff",
+        "android_client_info": {
+          "package_name": "com.example.pmos_care"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBW3B-AksHp1qx8mRRyyiPQketZW-C9rKk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

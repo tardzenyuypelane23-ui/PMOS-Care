@@ -1,3 +1,8 @@
+plugins {
+    // Version is managed in settings.gradle.kts
+    id("com.google.gms.google-services") apply false
+}
+
 allprojects {
     repositories {
         google()

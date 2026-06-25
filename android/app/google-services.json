@@ -1,26 +1,44 @@
 {
   "project_info": {
-    "project_number": "630482464919",
-    "project_id": "pmos-care",
-    "storage_bucket": "pmos-care.firebasestorage.app"
+    "project_number": "925212611822",
+    "project_id": "pmos-care-dev",
+    "storage_bucket": "pmos-care-dev.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:630482464919:android:2b4e1d5497163186cd39d2",
+        "mobilesdk_app_id": "1:925212611822:android:45bfa43c771e5d5c7ccfff",
         "android_client_info": {
           "package_name": "com.example.pmos_care"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "925212611822-3lc0h7b5qekipimltme5stek0i3fgfad.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.pmos_care",
+            "certificate_hash": "274e6eaa9fe6c0dda6611497166160c974f15d2f"
+          }
+        },
+        {
+          "client_id": "925212611822-8u4n5d3uu8d78l1ghrmdfpbusedv9ejc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCNpkebD77eRlfWHQ5h1wxjjFhyHw4hjyc"
+          "current_key": "AIzaSyBW3B-AksHp1qx8mRRyyiPQketZW-C9rKk"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "925212611822-8u4n5d3uu8d78l1ghrmdfpbusedv9ejc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

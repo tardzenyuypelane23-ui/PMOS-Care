@@ -228,6 +228,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
     return TextFormField(
       controller: controller,
       keyboardType: type,
+      style: const TextStyle(color: _kDarkText, fontFamily: 'Inter', fontSize: 15),
       decoration: _inputDecoration(label, icon),
       validator: validator,
     );
@@ -237,6 +238,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
     return TextFormField(
       controller: _passwordController,
       obscureText: _obscurePassword,
+      style: const TextStyle(color: _kDarkText, fontFamily: 'Inter', fontSize: 15),
       decoration: _inputDecoration('Password', Icons.lock_outline).copyWith(
         suffixIcon: IconButton(
           icon: Icon(
@@ -255,6 +257,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
     return TextFormField(
       controller: _phoneController,
       keyboardType: TextInputType.phone,
+      style: const TextStyle(color: _kDarkText, fontFamily: 'Inter', fontSize: 15),
       decoration: _inputDecoration('Phone Number (e.g. 670 000 000)', Icons.phone_outlined).copyWith(
         prefixText: '+237  ',
         prefixStyle: const TextStyle(color: _kDarkText, fontWeight: FontWeight.bold, fontFamily: 'Inter'),

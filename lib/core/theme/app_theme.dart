@@ -33,7 +33,7 @@ class AppTheme {
         surface: Colors.white,
         error: glycemicHigh,
       ),
-      cardTheme: const CardTheme(
+      cardTheme: const CardThemeData(
         color: Colors.white,
         elevation: 1,
         margin: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -81,7 +81,7 @@ class AppTheme {
         surface: cardDark,
         error: glycemicHigh,
       ),
-      cardTheme: const CardTheme(
+      cardTheme: const CardThemeData(
         color: cardDark,
         elevation: 0,
         margin: EdgeInsets.symmetric(vertical: 8, horizontal: 16),

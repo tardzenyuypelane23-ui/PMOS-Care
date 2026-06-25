@@ -121,6 +121,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 8,
+                    color: AppTheme.textDark,
                   ),
                   validator: _validateOtp,
                   enabled: !isLoading,

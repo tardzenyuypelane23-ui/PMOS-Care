@@ -11,29 +11,35 @@ import 'app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-
-  if (kIsWeb) {
-    await FirebaseAuth.instance.setSettings(appVerificationDisabledForTesting: true);
-  }
-
-  // Initialize notifications & channels
-  await NotificationService().initialize();
-
-  await Hive.initFlutter();
-  await Hive.openBox('pmos_cycle_storage_box');
-  await Hive.openBox('pmos_symptom_box');
-  await Hive.openBox('pmos_weight_box');
-  await Hive.openBox('pmos_activity_box');
-  await Hive.openBox('pmos_medication_box');
-  await Hive.openBox('pmos_appointment_box');
-  await Hive.openBox('pmos_diet_box');
-
+  // 1. Load the app immediately to show the Splash/Login screen
   runApp(
     const ProviderScope(
       child: PMOSCareApp(),
     ),
   );
+
+  // 2. Initialize services in the background
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    
+    if (kIsWeb) {
+      await FirebaseAuth.instance.setSettings(appVerificationDisabledForTesting: true);
+    }
+
+    await NotificationService().initialize();
+    
+    await Hive.initFlutter();
+    await Hive.openBox('pmos_cycle_storage_box');
+    await Hive.openBox('pmos_symptom_box');
+    await Hive.openBox('pmos_weight_box');
+    await Hive.openBox('pmos_activity_box');
+    await Hive.openBox('pmos_medication_box');
+    await Hive.openBox('pmos_appointment_box');
+    await Hive.openBox('pmos_diet_box');
+    debugPrint("Main: All services initialized");
+  } catch (e) {
+    debugPrint("Main: Initialization error: $e");
+  }
 }

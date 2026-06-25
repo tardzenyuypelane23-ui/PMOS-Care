@@ -281,6 +281,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> with SingleTickerPr
       controller: controller,
       keyboardType: type,
       validator: validator,
+      style: const TextStyle(color: _kDarkText, fontFamily: 'Inter', fontSize: 15),
       decoration: _deco(label, icon),
     );
   }
@@ -296,6 +297,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> with SingleTickerPr
       controller: controller,
       obscureText: obscure,
       validator: validator,
+      style: const TextStyle(color: _kDarkText, fontFamily: 'Inter', fontSize: 15),
       decoration: _deco(label, Icons.lock_outline).copyWith(
         suffixIcon: IconButton(
           icon: Icon(obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: _kMutedText, size: 20),

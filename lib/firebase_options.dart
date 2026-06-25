@@ -28,11 +28,11 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCNpkebD77eRlfWHQ5h1wxjjFhyHw4hjyc',
-    appId: '1:630482464919:android:2b4e1d5497163186cd39d2',
-    messagingSenderId: '630482464919',
-    projectId: 'pmos-care',
-    storageBucket: 'pmos-care.firebasestorage.app',
+    apiKey: 'AIzaSyBW3B-AksHp1qx8mRRyyiPQketZW-C9rKk',
+    appId: '1:925212611822:android:45bfa43c771e5d5c7ccfff',
+    messagingSenderId: '925212611822',
+    projectId: 'pmos-care-dev',
+    storageBucket: 'pmos-care-dev.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'placeholder-ios-api-key',
